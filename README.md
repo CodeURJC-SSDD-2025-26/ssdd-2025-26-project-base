@@ -1,76 +1,75 @@
-# [Nombre de la Aplicación]
+# Celis&Ud
 
 ## 👥 Miembros del Equipo
 | Nombre y Apellidos | Correo URJC | Usuario GitHub |
 |:--- |:--- |:--- |
-| [Nombre 1] | [email1]@alumnos.urjc.es | [User1] |
-| [Nombre 2] | [email2]@alumnos.urjc.es | [User2] |
-| [Nombre 3] | [email3]@alumnos.urjc.es | [User3] |
-| [Nombre 4] | [email4]@alumnos.urjc.es | [User4] |
+| Sara Torres García | s.torresg.2017@alumnos.urjc.es | saratorres99 |
+| Alexis Maestro López | a.maestro.2023@alumnos.urjc.es | alexissmaestroo |
+| Diego Iglesias Peña | d.iglesias.2023@alumnos.urjc.es | diegoigle3 |
+| Rodrigo de Frutos Suárez| r.defrutos.2023@alumnos.urjc.es | rodrigodefrutos |
 
 ---
 
 ## 🎭 **Preparación: Definición del Proyecto**
 
 ### **Descripción del Tema**
-[Escribe aquí una descripción breve y concisa de qué trata tu aplicación, el sector al que pertenece y qué valor aporta al usuario].
+Esta aplicación web es un buscador colaborativo de restaurantes especializados en oferta **sin gluten**, diseñado para facilitar la vida social y gastronómica del colectivo celíaco. La plataforma organiza la información geográficamente por **municipios**, permitiendo a los usuarios localizar de forma rápida establecimientos seguros en su localidad específica. El valor diferencial de la aplicación reside en la confianza de la comunidad: los usuarios no solo consultan, sino que validan la seguridad y calidad de los restaurantes mediante un sistema de reseñas y valoraciones, creando así un directorio fiable y actualizado de zonas seguras para comer.
 
 ### **Entidades**
 Indicar las entidades principales que gestionará la aplicación y las relaciones entre ellas:
 
-1. **[Entidad 1]**: [Ej: Usuario]
-2. **[Entidad 2]**: [Ej: Producto]
-3. **[Entidad 3]**: [Ej: Pedido]
-4. **[Entidad 4]**: [Ej: Categoría]
+1. **Usuario**: Personas que utilizan la aplicación para buscar o valorar sitios.
+2. **Restaurante**: Los establecimientos que ofrecen comida apta para celíacos.
+3. **Reseña**: La valoración (estrellas) y comentario que deja un usuario sobre su experiencia.
+4. **Lista**: Agrupaciones temáticas creadas por los usuarios (Ej: "Mis sitios top para cenar", "Terrazas sin gluten").
 
 **Relaciones entre entidades:**
-- [Ej: Usuario - Pedido: Un usuario puede tener múltiples pedidos (1:N)]
-- [Ej: Pedido - Producto: Un pedido puede contener múltiples productos y un producto puede estar en múltiples pedidos (N:M)]
-- [Ej: Producto - Categoría: Un producto pertenece a una categoría (N:1)]
-- [Descripción de otras relaciones relevantes]
+- **Usuario - Reseña**: Un usuario puede escribir múltiples reseñas, pero una reseña pertenece a un único autor (1:N).
+- **Restaurante - Reseña**: Un restaurante puede recibir múltiples reseñas de distintos usuarios (1:N).
+- **Usuario - Lista**: Un usuario puede crear muchas listas personales, pero cada lista pertenece a un "dueño" (propietario) (1:N).
+- **Lista - Restaurante**: Una lista puede contener muchos restaurantes (ej: la lista "Favoritos" tiene 10 locales) y un mismo restaurante puede aparecer en las listas de muchos usuarios diferentes (N:M).
+- **Usuario - Restaurante**: Un usuario puede guardar múltiples restaurantes como favoritos y un restaurante puede ser guardado por múltiples usuarios (N:M).
 
 ### **Permisos de los Usuarios**
 Describir los permisos de cada tipo de usuario e indicar de qué entidades es dueño:
 
 * **Usuario Anónimo**: 
-  - Permisos: [Ej: Visualización de catálogo, búsqueda de productos, registro]
-  - No es dueño de ninguna entidad
+  - Permisos: Visualizar listado de municipios, buscar restaurantes, ver detalles y leer reseñas.
+  - No es dueño de ninguna entidad.
 
 * **Usuario Registrado**: 
-  - Permisos: [Ej: Gestión de perfil, realizar pedidos, crear valoraciones]
-  - Es dueño de: [Ej: Sus propios Pedidos, su Perfil de Usuario, sus Valoraciones]
+  - Permisos: Todo lo anterior + Publicar reseñas, gestionar su perfil, guardar favoritos.
+  - Es dueño de: Su **Perfil de Usuario** y sus propias **Reseñas**.
 
 * **Administrador**: 
-  - Permisos: [Ej: Gestión completa de productos (CRUD), visualización de estadísticas, moderación de contenido]
-  - Es dueño de: [Ej: Productos, Categorías, puede gestionar todos los Pedidos y Usuarios]
+  - Permisos: Crear, editar y borrar Restaurantes (CRUD), gestionar Municipios (crear nuevas zonas), moderar reseñas ofensivas y bloquear usuarios.
+  - Es dueño de: **Restaurantes**, **Municipios** y la gestión global de la plataforma.
 
 ### **Imágenes**
 Indicar qué entidades tendrán asociadas una o varias imágenes:
 
-- **[Entidad con imágenes 1]**: [Ej: Usuario - Una imagen de avatar por usuario]
-- **[Entidad con imágenes 2]**: [Ej: Producto - Múltiples imágenes por producto (galería)]
-- **[Entidad con imágenes 3]**: [Ej: Categoría - Una imagen representativa por categoría]
+- **Usuario**: Una imagen de avatar por usuario.
+- **Restaurante**: Una imagen de portada del establecimiento.
+- **Municipio**: Una imagen representativa de la ciudad (Ej: Plaza Mayor para Madrid) para mostrar en las tarjetas de búsqueda.
 
 ### **Gráficos**
 Indicar qué información se mostrará usando gráficos y de qué tipo serán:
 
-- **Gráfico 1**: [Ej: Ventas mensuales - Gráfico de barras]
-- **Gráfico 2**: [Ej: Productos más vendidos - Gráfico de tarta/circular]
-- **Gráfico 3**: [Ej: Evolución de usuarios registrados - Gráfico de líneas]
-- **Gráfico 4**: [Ej: Distribución de pedidos por categoría - Gráfico de barras horizontales]
+- **Gráfico 1**: Top 5 Restaurantes mejor valorados de la plataforma - Gráfico de barras.
+- **Gráfico 2**: Distribución de restaurantes por Municipio (Ej: % en Madrid vs Móstoles) - Gráfico de tarta/circular.
+- **Gráfico 3**: Evolución de reseñas publicadas en el último año - Gráfico de líneas.
 
 ### **Tecnología Complementaria**
 Indicar qué tecnología complementaria se empleará:
 
-- [Ej: Envío de correos electrónicos automáticos mediante JavaMailSender]
-- [Ej: Generación de PDFs de facturas usando iText o similar]
+- Generación de PDFs de la "Ficha de Seguridad" del restaurante (con dirección y alérgenos) para descargar.
+- Envío de correos electrónicos automáticos de bienvenida al registrarse.
 
 ### **Algoritmo o Consulta Avanzada**
 Indicar cuál será el algoritmo o consulta avanzada que se implementará:
 
-- **Algoritmo/Consulta**: [Ej: Sistema de recomendaciones basado en el historial de compras del usuario]
-- **Descripción**: [Ej: Analiza los productos comprados previamente y sugiere productos similares o complementarios utilizando filtrado colaborativo]
-- **Alternativa**: [Ej: Consulta compleja que agrupe ventas por categoría, mes y región, con cálculo de tendencias]
+- **Algoritmo/Consulta**: Ranking de "Restaurantes Seguros por Zona".
+- **Descripción**: El sistema filtra los restaurantes por el **Municipio** seleccionado y los ordena calculando un índice de calidad. Este índice pondera la **valoración media** (estrellas) con la **cantidad total de reseñas**, priorizando aquellos sitios que tienen muchas opiniones positivas frente a los que tienen pocas aunque sean buenas (para evitar falsos positivos).
 
 ---
 
@@ -79,74 +78,178 @@ Indicar cuál será el algoritmo o consulta avanzada que se implementará:
 ### **Diagrama de Navegación**
 Diagrama que muestra cómo se navega entre las diferentes páginas de la aplicación:
 
-![Diagrama de Navegación](images/navigation-diagram.png)
+![Diagrama de Navegación](images/diseño.jpeg)
 
-> [Descripción opcional del flujo de navegación: Ej: "El usuario puede acceder desde la página principal a todas las secciones mediante el menú de navegación. Los usuarios anónimos solo tienen acceso a las páginas públicas, mientras que los registrados pueden acceder a su perfil y panel de usuario."]
 
 ### **Capturas de Pantalla y Descripción de Páginas**
 
-#### **1. Página Principal / Home**
-![Página Principal](images/home-page.png)
+#### **1. Página Principal / index**
+![Página Principal](images/index.png)
 
-> [Descripción breve: Ej: "Página de inicio que muestra los productos destacados, categorías principales y un banner promocional. Incluye barra de navegación y acceso a registro/login para usuarios no autenticados."]
+> Página principal de Celis&Ud. Permite buscar los restaurantes e iniciar sesión
 
-#### **AQUÍ AÑADIR EL RESTO DE PÁGINAS**
+#### **2. Página Principal Con Sesión Iniciada / index_user**
+![Página Principal Con Sesión Iniciada](images/index_user.png)
+
+> Página principal con los privilegios de tener una cuenta(poner reseñas y guardar restaurantes favoritos)
+
+#### **3. Página del listado de restaurantes/ restaurants**
+![Página del listado de restaurantes](images/restaurants.png)
+
+> Página que muestra el listado de restaurantes. Permite filtrar restaurantes por ubicación,tipo de comida y precio
+
+#### **4. Página del listado de restaurantes con sesión iniciada / restaurants_user**
+![Página del listado de restaurantes con sesión iniciada](images/restaurants_user.png)
+
+> Listado de restaurantes con privilegios de tener cuenta.
+
+#### **5. Detalles del restaurante / details**
+![Detalles del restaurante](images/details.png)
+
+> Página que muestra los detalles del restaurante "Pizza Natura". Permite ver su ubicación y sus reseñas. Además muestra sugerencias de otros restaurantes que pueden interesar al usuario.
+
+#### **6. Detalles del restaurante con sesión iniciada/ details_user**
+![Detalles del restaurante con sesión](images/details_user.png)
+
+> Pagina de detalles con privilegios de tener cuenta.
+
+
+#### **7. Panel principal de administración / Admin-Index**
+![Panel principal de administrador](images/admin-index.PNG)
+
+> Página de inicio de los administradores que muestra en el header quién ha iniciado sesión y todas las opciones de gestión que puede hacer el administrador.
+
+#### **8. Listado de restaurantes / Admin-Restaurants**
+![Listado de restaurantes](images/admin-restaurants.PNG)
+
+> Página de listado de restaurantes dónde se muestran todos los restaurantes registrados en la base de datos. Se incluyen botones de acción individuales para editar y eliminar el registro, así como botones superiores para añadir nuevos restaurantes y ver estadísticas.
+
+#### **9. Formulario de restaurantes / Restaurant form**
+![Formulario de restaurantes](images/admin-restaurants-add-edit.PNG)
+
+> Formulario para añadir restaurantes al darle a los botones de acción de añadir o editar  restaurantes.
+
+#### **10. Estadisticas de restaurantes / Restaurant statitics**
+![Estadisticas de restaurantes](images/admin-restaurants-graphics.PNG)
+
+> Gráficos con diferentes estadísticas de los restaurantes, como por ejemplo el porcentaje de restaurantes que hay de cada especialidad.
+
+#### **11. Gestión de usuarios / User management**
+![Gestión de usuarios](images/admin-users.PNG)
+
+> Página de gestión de usuarios donde se muestra una lista con todos los usuarios registrados en la base de datos. Se incluye un botón de acción para ver mas detalles de cada usuario como por ejemplo las reseñas.
+
+#### **12. Listado de reseñas / Reviews**
+![Listado de reseñas](images/admin-users-reviews.PNG)
+
+> Menú que se muestra al darle al botón de acción de ver detalles a un usuario del listado de usuarios. Se muestran todas las reseñas hechas por dicho usuario dónde se podrán gestionar.
+
+#### **13. Página de inicio**
+![Pagina de inicio de sesión](images/distri.png)
+
+> Página que muestra a la persona un panel para elegir si quiere entrar en la página como usuario o como administrador.
+
+#### **14. Página de inicio usuario**
+![Pagina de inicio usuario](images/user.png)
+
+> Página que muestra al usuario un espacio para meter sus credenciales y si quiere ser recordado o si ha olvidado su contraseña.
+Igualmente se encuentra un boton por si eres un nuevo usuario y quieres registrarte en la página.
+
+#### **15. Página de inicio administrador**
+![Pagina de inicio administrador](images/adminfin.png)
+
+> Página que muestra al administrador un espacio en la que meter sus credenciales y si quiere ser recordado o si ha olvidado su contraseña.
+
+#### **16. Página de registro**
+![Pagina de registro](images/register.png)
+
+> Página en la cual se muestra un espacio en el cual el nuevo usuario debera meter los datos pertinentes para poder crearse una cuenta nueva.
+
+#### **17. Página perfil del usuario**
+![Pagina de registro](images/profile.png)
+![Pagina de registro](images/profile2.png)
+
+> Página en la cual se muestra el perfil del usuario, con sus  listas y sus reseñas, asi como la informacion general de este con opcion de edición de cualquier campo.
+
 
 ### **Participación de Miembros en la Práctica 1**
 
-#### **Alumno 1 - [Nombre Completo]**
+#### **Alumno 1 - Sara Torres García**
 
-[Descripción de las tareas y responsabilidades principales del alumno en el proyecto]
+Responsable de crear las páginas de inicio de sesión, de eleccion, de usuario, de administrador, de registro de usuario y el perfil del usuario.
 
 | Nº    | Commits      | Files      |
 |:------------: |:------------:| :------------:|
-|1| [Descripción commit 1](URL_commit_1)  | [Archivo1](URL_archivo_1)   |
-|2| [Descripción commit 2](URL_commit_2)  | [Archivo2](URL_archivo_2)   |
-|3| [Descripción commit 3](URL_commit_3)  | [Archivo3](URL_archivo_3)   |
-|4| [Descripción commit 4](URL_commit_4)  | [Archivo4](URL_archivo_4)   |
-|5| [Descripción commit 5](URL_commit_5)  | [Archivo5](URL_archivo_5)   |
+|1| [Creación inicio sesión](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/1fabfeba0c73d2ba5aba35b2152e4f1d2020f889)  | [iniciousuario.html](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/1fabfeba0c73d2ba5aba35b2152e4f1d2020f889)   |
+|2| [Edición inicio usuario](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/8faaafec2a003c87c128e26db5c658c66db2d968)  | [iniciousuario.html iniciousuario.css](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/8faaafec2a003c87c128e26db5c658c66db2d968)   |
+|3| [Creacion inicio admin](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/cb059c4812668fcda95abfbebe20c1ba9e94e3e7)  | [inicioadmin.css inicioadmin.html](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/cb059c4812668fcda95abfbebe20c1ba9e94e3e7)   |
+|4| [Creacion registro de usuario](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/2393f2f81d2cb1a9e5aa101c12c396dca32bc63d)  | [registrarusuario.css registrarusuario.html](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/2393f2f81d2cb1a9e5aa101c12c396dca32bc63d)   |
+|5| [Arreglos de los inicio de usuario y admin, y union del css](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/16f626b7d32507fcb8561831433c7973b6ef2831) | [inicioadmin.html iniciousuario.html registrarusuario.html iniciousuarioadmin.css](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/16f626b7d32507fcb8561831433c7973b6ef2831)   |
+|6| [Creacion perfil usuario](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/baef2daaae344aac8385fbe09ec49bbd805aa6b1) | [perfil.html perfil.css](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/baef2daaae344aac8385fbe09ec49bbd805aa6b1) |
+|7| [Arreglos finales y traduccion de titulos](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/32e025b7b6c5dc8244766750323ec65c6f58a7d5) | [profile.html profile.css loginuseradmin.css registeruser.css loginadmin.html loginuser.html login.html](https://github.com/CodeURJC-SSDD-2025-26/practica-ssdd-2025-26-grupo-20/commit/32e025b7b6c5dc8244766750323ec65c6f58a7d5)|
 
 ---
 
-#### **Alumno 2 - [Nombre Completo]**
+#### **Alumno 2 - Alexis Maestro López**
 
-[Descripción de las tareas y responsabilidades principales del alumno en el proyecto]
+Responsable del desarrollo integral del panel de administración en colaboración con Rodrigo De Frutos Suárez. En muchos casos usando un mismo ordenador.
 
 | Nº    | Commits      | Files      |
 |:------------: |:------------:| :------------:|
-|1| [Descripción commit 1](URL_commit_1)  | [Archivo1](URL_archivo_1)   |
-|2| [Descripción commit 2](URL_commit_2)  | [Archivo2](URL_archivo_2)   |
-|3| [Descripción commit 3](URL_commit_3)  | [Archivo3](URL_archivo_3)   |
-|4| [Descripción commit 4](URL_commit_4)  | [Archivo4](URL_archivo_4)   |
-|5| [Descripción commit 5](URL_commit_5)  | [Archivo5](URL_archivo_5)   |
+|1| [modificación color interfaz y página admin](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/9bfd12052d3a3b9300291f691a0e54db010f126e)  | [admin.html, admin.css, index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/9bfd12052d3a3b9300291f691a0e54db010f126e#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|2| [modificación enlaces inicio sesión](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/7133e64930ea607c761218af1995c97fdc86006d)  | [index.html, iniciosesion.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/7133e64930ea607c761218af1995c97fdc86006d#diff-1fcabbc07c2537428bcf441d635066cf4eb1cdfd7dfed7f7c09326bc4782ce86)   |
+|3| [modificación admin](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/64fac34074390355d55ec0da7d4015cab71acaf0)  | [admin.html, admin.css, user-list.html, restaurantes-mod.html, municipios-mod.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/64fac34074390355d55ec0da7d4015cab71acaf0#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|4| [main admin terminado](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/cace287637dc4a834b10c4a43e49373b8c058024)  | [admin.html, admin.css, index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/cace287637dc4a834b10c4a43e49373b8c058024#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|5| [lista usuarios terminada](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/7893de3c88c88a16d3a5c60fcc18525c527b40c5)  | [user-list.html, municipios-mod.html, user-list.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/7893de3c88c88a16d3a5c60fcc18525c527b40c5#diff-59ea846676e2f39636ad61a32f79e9af6e606ffec004b0d38e4897b5d295a080)   |
+|6| [corrección](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/161645ba8c6eed73008e8828de06d406bf4c63e9)  | [admin.html, admin.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/161645ba8c6eed73008e8828de06d406bf4c63e9#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
 
 ---
 
-#### **Alumno 3 - [Nombre Completo]**
+#### **Alumno 3 - Diego Iglesias Peña**
 
-[Descripción de las tareas y responsabilidades principales del alumno en el proyecto]
+Responsable del desarrollo de las páginas principales de la web
 
 | Nº    | Commits      | Files      |
 |:------------: |:------------:| :------------:|
-|1| [Descripción commit 1](URL_commit_1)  | [Archivo1](URL_archivo_1)   |
-|2| [Descripción commit 2](URL_commit_2)  | [Archivo2](URL_archivo_2)   |
-|3| [Descripción commit 3](URL_commit_3)  | [Archivo3](URL_archivo_3)   |
-|4| [Descripción commit 4](URL_commit_4)  | [Archivo4](URL_archivo_4)   |
-|5| [Descripción commit 5](URL_commit_5)  | [Archivo5](URL_archivo_5)   |
+|1| [Plantilla+primeros cambios](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/312ec4aa38218fe4422e0cbac7355d365a09e846)  | [index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/312ec4aa38218fe4422e0cbac7355d365a09e846#diff-1fcabbc07c2537428bcf441d635066cf4eb1cdfd7dfed7f7c09326bc4782ce86)   |
+|2| [Pila cambios en la pag principal](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/bd6b54ad940bf6bf4f5f53d4d73c51b112b992f9) | [index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/bd6b54ad940bf6bf4f5f53d4d73c51b112b992f9#diff-1fcabbc07c2537428bcf441d635066cf4eb1cdfd7dfed7f7c09326bc4782ce86)  |
+|3| [Index acabado](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/424ac774bd1ef59c10dcd543ea74455d72323f1a)  | [templatemo-woox-travel.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/424ac774bd1ef59c10dcd543ea74455d72323f1a#diff-212448a9c086205a66b0922f7a12186fe58392dd8e4e7263b086115fa3d833c2)   |
+|4| [index.html y restaurantes.html terminado](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/871be78b67112d6d4db8045fc0ba00243d811606) | [restaurantes.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/871be78b67112d6d4db8045fc0ba00243d811606#diff-137bc198eb169c36daff37adfa44f647e0179bb0c00afb1208c5a9d4e196aad8)   |
+|5| [Add restaurant details page styles](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/18f19622c7c7c7ee52e29e1e645e892b88b14b4c)  | [detalles.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/18f19622c7c7c7ee52e29e1e645e892b88b14b4c#diff-d69efd3e2d86e908fa461f8942da634f2f6f2ea34fb7c6225d6829a57237264a)   |
+|6| [Add restaurantes_sesioniniciada.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/1505e26ddb75b048c28d7d0fa499cbda68c21bff)  | [restaurantes_sesioniniciada.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/1505e26ddb75b048c28d7d0fa499cbda68c21bff#diff-f0814d3fbfbbce63f92f49ae40587e644df94d497374c6f7d8bf8cc200a87a48)   |
+|7| [Add detalles_sesioniniciada.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/87a0a609b5c985e8368e118e5f8f302f3f8b1b54)| [detalles_sesioniniciada.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/87a0a609b5c985e8368e118e5f8f302f3f8b1b54#diff-6faa09c0cb5f79cc3964ac6477201a3fa788519a707d5b75be2bb37ed4c5a024)   |
+|8| [Add restaurant details page styles](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/18f19622c7c7c7ee52e29e1e645e892b88b14b4c)  | [detalles.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/18f19622c7c7c7ee52e29e1e645e892b88b14b4c#diff-d69efd3e2d86e908fa461f8942da634f2f6f2ea34fb7c6225d6829a57237264a)   |
+|9| [paginas principales acabadas(por revisar)](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e5c4964721c73e16912f8ccb415ad4bf8a772e4a)  | [detalles.html,index_sesioniniciada.html ](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e5c4964721c73e16912f8ccb415ad4bf8a772e4a#diff-6b387f7801aa1c2d4e56b74cde280f37a10e0e9506430fce98c69c2011c90b78)   |
+|10| [arreglados los headers y ajustes menores](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/06e18f267cb8bfdd12eb4c32930885acd40699e8)  | [templatemo-woox-travel.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/06e18f267cb8bfdd12eb4c32930885acd40699e8#diff-212448a9c086205a66b0922f7a12186fe58392dd8e4e7263b086115fa3d833c2)   |
+|11| [solucionado un problema con el header y algunos enlaces mal puestos](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/5df2a3c8e2e2f1decce5b6b6702216894ab2dc91)  | [templatemo-woox-travel.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/5df2a3c8e2e2f1decce5b6b6702216894ab2dc91#diff-212448a9c086205a66b0922f7a12186fe58392dd8e4e7263b086115fa3d833c2)   |
+|12| [rename details.html, details_user.html & index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/b293b3650d894abe3c59e020e2c3f29db1d8bf52)  | [details_user.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/b293b3650d894abe3c59e020e2c3f29db1d8bf52#diff-4af244b0654c6a41ef0a7547af5dde847aa1d58b4223969db94ccd9fa9a777ce)   |
+|13| [retoques del user](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3b9c43145f511cbb603e1e7ee7d6624d46f00593)  | [index_user.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3b9c43145f511cbb603e1e7ee7d6624d46f00593#diff-93e2aff39ea78fb85b6f3b8cc42d77103008272fa11ac6a9699bc1ce22335692)   |
+
+
+
 
 ---
 
-#### **Alumno 4 - [Nombre Completo]**
+#### **Alumno 4 - Rodrigo de Frutos Suárez**
 
-[Descripción de las tareas y responsabilidades principales del alumno en el proyecto]
+Responsable del desarrollo integral del panel de administración en colaboración con Alexis Maestro. En muchos casos usando un mismo ordenador. 
 
 | Nº    | Commits      | Files      |
 |:------------: |:------------:| :------------:|
-|1| [Descripción commit 1](URL_commit_1)  | [Archivo1](URL_archivo_1)   |
-|2| [Descripción commit 2](URL_commit_2)  | [Archivo2](URL_archivo_2)   |
-|3| [Descripción commit 3](URL_commit_3)  | [Archivo3](URL_archivo_3)   |
-|4| [Descripción commit 4](URL_commit_4)  | [Archivo4](URL_archivo_4)   |
-|5| [Descripción commit 5](URL_commit_5)  | [Archivo5](URL_archivo_5)   |
+|1| [He cambiado un poco la pagina de inicio para saber mas o menos como va a ser metiendo unos place holder](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/12e90d79fcdec363717b1c65f2b24e4778bc9300)  | [index.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/12e90d79fcdec363717b1c65f2b24e4778bc9300#diff-1fcabbc07c2537428bcf441d635066cf4eb1cdfd7dfed7f7c09326bc4782ce86)   |
+|2| [gestion de los restaurantes, me falta extablecer bien los margenes y poner la tipografia correcta](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/a547071b669c3581abd32e53a02c2607a75338b0)  | [restaurantes-mod.css, restaurantes-mod.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/a547071b669c3581abd32e53a02c2607a75338b0#diff-6f04fc30b0c411c1654e4238afee1bfc2d31ba51cc1f88988b80bc192603054a)   |
+|3| [Margenes de administracion de restaurantes](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/4114937f253fe5716da19f1a470e6a6928d6502f)  | [restaurantes-mod.css, restaurantes-mod.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/4114937f253fe5716da19f1a470e6a6928d6502f#diff-6f04fc30b0c411c1654e4238afee1bfc2d31ba51cc1f88988b80bc192603054a)   |
+|4| [Ajustado el mod restaurantes para que tenga mas consistencia con el listado de usuarios.](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/b9b8975bf1d636592382d4290bac28c33103c921)  | [restaurantes-mod.css, restaurantes-mod.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/b9b8975bf1d636592382d4290bac28c33103c921#diff-6f04fc30b0c411c1654e4238afee1bfc2d31ba51cc1f88988b80bc192603054a)   |
+|5| [Cambios de algunas clases de las tablas](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e5219d413685b331eaee44c0263d19907f2938c8)  | [restaurantes-mod.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e5219d413685b331eaee44c0263d19907f2938c8#diff-e3e62f7943c3653b00ac926892715646ae436ff7932f5d5c9b5c182fbecbbbc5)   |
+|6| [Ajustes en otras clases para la parte de admin y sus css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3b448020ec53fa20964eea7bb7090ffe5b372cdb)  | [admin.html, lista-usuarios.html, restaurantes-mod.html, admin.css, lista-usuarios.css, restaurantes-mod.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3b448020ec53fa20964eea7bb7090ffe5b372cdb#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|7| [todo hecho](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/ce2c9bfd4bbc3bc57bef96efda34dd21ed0f7de9)  | [lista-usuarios.html, restaurantes-mod.html, lista-usuarios.css, restaurantes-mod.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/ce2c9bfd4bbc3bc57bef96efda34dd21ed0f7de9#diff-59ea846676e2f39636ad61a32f79e9af6e606ffec004b0d38e4897b5d295a080)   |
+|8| [Headers de admin](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/cdcf2ecda5a0f6c78b1ae1115d1786101a57e629)  | [lista-usuarios.html, lista-usuarios.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/cdcf2ecda5a0f6c78b1ae1115d1786101a57e629#diff-e426e4a80c7307b5153dc2c6b5e0a7bab7c0c8d9aee1069396086fe15d2bdb78)   |
+|9| [Administra, Manin!](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/71e61e7a4681b4ebc82fc25630c5042d996d1496)  | [admin.html, lista-usuarios.html, admin.css, lista-usuarios.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/71e61e7a4681b4ebc82fc25630c5042d996d1496#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|10| [página admin](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e96cf4e0d0852494f3265d01ae3d17c6a78c4cfc)  | [admin.html, lista-usuarios.html, lista-usuarios.html](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/e96cf4e0d0852494f3265d01ae3d17c6a78c4cfc#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|11| [Tablas color](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/25eb76cb74e9663bcb982e19b9afa3b6290eaec6)  | [admin.html, lista-usuarios.html, restaurantes.html, new-admin.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/25eb76cb74e9663bcb982e19b9afa3b6290eaec6#diff-f378857c48c89c42921b1cc021e9da2a35865c1178d1eda0a2afec3c87a78c0f)   |
+|12| [Nombres, grafico, y cosas](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/6846dc17c128ec9f0e07e0051e15d4fba1f4df3a)  | [admin-restaurants.html, user-list.html, admin-style.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/6846dc17c128ec9f0e07e0051e15d4fba1f4df3a#diff-78706f2131de5c1dfac9c1bb894b142ce884824d4c7190cf6159de0b09778d1d)   |
+|13| [Ultimos retoques](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3305612594770d5f36ac4c6da3627028b30a1b36)  | [admin-restaurants.html, admin-html, user-list.html, admin-style.css](https://github.com/CodeURJC-SSDD-2025-26/ssdd-2025-26-project-base/commit/3305612594770d5f36ac4c6da3627028b30a1b36#diff-78706f2131de5c1dfac9c1bb894b142ce884824d4c7190cf6159de0b09778d1d)   |
+
 
 ---
 
